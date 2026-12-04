@@ -1,0 +1,69 @@
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML 프로젝트</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>HTML 프로젝트 시작</h1>
+    <p>Render 배포 테스트 페이지입니다.</p>
+
+	<div><button type="button" id="callBtn">call spring boot</button></div>
+
+    	<div>
+		<table>
+			<thead>
+			    <tr>
+			        <th scope="col">no</th>
+			        <th scope="col">seq</th>
+					<th scope="col">코드</th>
+					<th scope="col">이름</th>
+			    </tr>
+			</thead>
+		    <tbody id="stoTable">
+		    </tbody>
+		</table>
+	</div>
+
+    <script src="js/common.js"></script>
+    <script src="js/jquery/jquery-3.6.0.min.js"></script>
+	<script type="text/javaScript" defer="defer">    
+		$(document).ready(function(){
+			$("#callBtn").on("click", function(){
+				callSpringBoot();
+			});
+		});
+		function callSpringBoot() {
+			$.ajax({
+                url: "https://backend-spring-xgg1.onrender.com/api/sto",
+                type: "GET",
+		        data: {
+		            searchTime: ''
+		        },
+                dataType: "json",
+                success: function (list) {
+					console.log(list);
+                    const $tbody = $("#stoTable");
+                    $tbody.empty(); // 기존 행 초기화
+                    $.each(list, function (index, item) {
+                        const row =
+                            "<tr>" +
+                                "<td>" + item.stoId + "</td>" +
+                                "<td>" + item.seq + "</td>" +
+                                "<td>" + item.stoCode + "</td>" +
+                                "<td>" + item.stoName + "</td>" +
+                            "</tr>";
+
+                        $tbody.append(row);
+                    });
+                },
+                error: function (xhr, status, error) {
+                    console.error("목록 조회 실패:", status, error);
+                    alert("목록을 불러오는 중 오류가 발생했습니다.");
+                }
+            });
+        }
+	</script>
+</body>
+</html>
