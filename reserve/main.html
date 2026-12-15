@@ -8,7 +8,9 @@
 <body>
     <h1>reserve</h1>
     <p>reserve 테스트 페이지입니다.</p>
-    <div><button type="button" id="logOutBtn">logOut</button></div>
+    <div>
+        <button type="button" id="logOutBtn">logOut</button>
+    </div>
 </body>
 <script src="../js/common.js"></script>
 <script src="../js/jquery/jquery-3.6.0.min.js"></script>
@@ -16,7 +18,7 @@
     let isAdmin = 0;
     $(document).ready(function(){
         checkSession();
-        //viewManageData();
+        viewManageData();
         $("#logOutBtn").on("click", function(){
             logOut();
         });
@@ -39,6 +41,25 @@
             error: function (xhr, status, error) {
                 console.error("실패:", status, error);
                 alert("checkSession 중 오류가 발생했습니다.");
+            }
+        });
+    }
+
+    function viewManageData() {
+        $.ajax({
+            //url: "https://backend-spring-xgg1.onrender.com/v1/api/checkSession",
+            url: "http://localhost:8080/v1/reserve/select",
+            type: "GET",
+            xhrFields: {
+                withCredentials: true // 필수: Set-Cookie 저장 및 쿠키 전송
+            },
+            dataType: "json",
+            success: function (response) {
+                console.log(response);
+            },
+            error: function (xhr, status, error) {
+                console.error("실패:", status, error);
+                alert("viewManageData 중 오류가 발생했습니다.");
             }
         });
     }
