@@ -26,8 +26,7 @@
 
     function checkSession() {
         $.ajax({
-            //url: "https://backend-spring-xgg1.onrender.com/v1/api/checkSession",
-            url: "http://localhost:8080/v1/userLogin/checkSession",
+            url: "https://backend-spring-xgg1.onrender.com/v1/userLogin/checkSession",
             type: "GET",
             xhrFields: {
                 withCredentials: true // 필수: Set-Cookie 저장 및 쿠키 전송
@@ -47,8 +46,7 @@
 
     function viewManageData() {
         $.ajax({
-            //url: "https://backend-spring-xgg1.onrender.com/v1/api/checkSession",
-            url: "http://localhost:8080/v1/reserve/select",
+            url: "https://backend-spring-xgg1.onrender.com/v1/reserve/select",
             type: "GET",
             xhrFields: {
                 withCredentials: true // 필수: Set-Cookie 저장 및 쿠키 전송
@@ -66,8 +64,7 @@
 
     function logOut() {
         $.ajax({
-            //url: "https://backend-spring-xgg1.onrender.com/v1/api/checkSession",
-            url: "http://localhost:8080/v1/userLogin/logout",
+            url: "https://backend-spring-xgg1.onrender.com/v1/userLogin/logout",
             type: "GET",
             xhrFields: {
                 withCredentials: true // 필수: Set-Cookie 저장 및 쿠키 전송

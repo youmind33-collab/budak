@@ -27,8 +27,7 @@
         let uid = $("#uid").val();
         let upwd = $("#upwd").val();
         $.ajax({
-            //url: "https://backend-spring-xgg1.onrender.com/v1/api/checkSession",
-            url: "http://localhost:8080/v1/userLogin/login/process",
+            url: "https://backend-spring-xgg1.onrender.com/v1/userLogin/login/process",
             type: "POST",
             xhrFields: {
                 withCredentials: true // 필수: Set-Cookie 저장 및 쿠키 전송
