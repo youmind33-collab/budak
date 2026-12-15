@@ -1,0 +1,63 @@
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>reserve</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <h1>reserve</h1>
+    <p>reserve 테스트 페이지입니다.</p>
+    <div><button type="button" id="logOutBtn">logOut</button></div>
+</body>
+<script src="../js/common.js"></script>
+<script src="../js/jquery/jquery-3.6.0.min.js"></script>
+<script type="text/javaScript" defer="defer">
+    let isAdmin = 0;
+    $(document).ready(function(){
+        checkSession();
+        //viewManageData();
+        $("#logOutBtn").on("click", function(){
+            logOut();
+        });
+    });
+
+    function checkSession() {
+        $.ajax({
+            //url: "https://backend-spring-xgg1.onrender.com/v1/api/checkSession",
+            url: "http://localhost:8080/v1/userLogin/checkSession",
+            type: "GET",
+            xhrFields: {
+                withCredentials: true // 필수: Set-Cookie 저장 및 쿠키 전송
+            },
+            dataType: "text",
+            success: function (response) {
+                console.log(response);
+                if (response == "ADM") isAdmin = 1;
+                else isAdmin = 0;
+            },
+            error: function (xhr, status, error) {
+                console.error("실패:", status, error);
+                alert("checkSession 중 오류가 발생했습니다.");
+            }
+        });
+    }
+
+    function logOut() {
+        $.ajax({
+            //url: "https://backend-spring-xgg1.onrender.com/v1/api/checkSession",
+            url: "http://localhost:8080/v1/userLogin/logout",
+            type: "GET",
+            dataType: "text",
+            success: function (response) {
+                console.log(response);
+                if (response == "SUCCESS") isAdmin = 0;
+            },
+            error: function (xhr, status, error) {
+                console.error("실패:", status, error);
+                alert("logOut 중 오류가 발생했습니다.");
+            }
+        });
+    }
+</script>
+</html>
